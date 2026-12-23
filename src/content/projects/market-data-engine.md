@@ -26,7 +26,7 @@ A MySQL persistence layer handles batch ingestion and order-book snapshot captur
 analytics queries run over the tick data: VWAP, rolling volatility, bid-ask spread and depth,
 order-to-trade ratio, and volume profile.
 
-**61** GoogleTest cases: **45** offline (parser, order-book reconstruction, message handling)
+**61** GoogleTest cases: **45** offline (parser, order book, query-file consistency)
 and **16** that need a live MySQL instance (persistence layer, analytics queries).
 
 ## v2: threaded pipeline (`v2-concurrency` branch)
