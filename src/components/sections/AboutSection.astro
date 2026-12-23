@@ -8,8 +8,8 @@ import { education, skills } from '../../data/profile';
   <div class="bio">
     <p>
       I'm a Computer Science and Applied Mathematics double major at Stony Brook University,
-      graduating {education.graduation}. Right now I'm building a containerized FastAPI backend
-      for ReWild Long Island and TAing Honors Data Structures.
+      graduating {education.graduation}. Right now I'm working on event search and routing for
+      ReWild Long Island and TAing Honors Data Structures.
     </p>
     <p>
       My projects sit where those two degrees meet. I write backends that take in messy financial
@@ -50,12 +50,14 @@ import { education, skills } from '../../data/profile';
             {education.coursework.map((course) => <li>{course}</li>)}
           </ul>
         </div>
-        <div>
-          <h4>Fall 2026</h4>
-          <ul>
-            {education.inProgress.map((course) => <li>{course}</li>)}
-          </ul>
-        </div>
+        {education.inProgress.length > 0 && (
+          <div>
+            <h4>{education.inProgressTerm}</h4>
+            <ul>
+              {education.inProgress.map((course) => <li>{course}</li>)}
+            </ul>
+          </div>
+        )}
       </div>
     </details>
   </div>

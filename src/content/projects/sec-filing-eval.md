@@ -4,7 +4,7 @@ summary: "Evaluation harness for numerical faithfulness on SEC filings, built on
 tags: ["Python", "Anthropic Claude API", "RAG", "HuggingFace datasets", "pandas", "pytest"]
 github: "https://github.com/henhen0505/fin-rag-eval"
 status: "Reference run complete"
-period: "May – August 2026"
+period: "August 2026"
 domains: ["AI/LLM", "Backend", "Data"]
 order: 1
 ---
@@ -29,24 +29,20 @@ errors silently.
 ## Extending past extraction
 
 LEDGER asks models to pull figures out of filings. It doesn't ask them to compute anything.
-I generated **3,700+** questions on derived metrics (margins, ratios, year over year growth)
-from EDGAR XBRL ground truth, so the harness covers arithmetic over filings and not lookup
-alone.
+I wrote a generator that builds **3,697** questions on derived metrics (margins, ratios, year
+over year growth) from EDGAR XBRL ground truth. Those questions have not been evaluated at
+scale yet.
 
 ## The scale-error finding
 
-An early diagnostic run of **25** questions across ~20 companies scored **4%** raw accuracy.
-Read alone, that number says retrieval is broken. It isn't: **72%** of the answers had found
-the correct figure at the wrong scale. A single accuracy percentage would have sent the fix to
-the wrong layer.
+Models frequently state the scale they're reporting in ("in thousands," "in millions") while
+LEDGER's gold values are absolute. A naive scorer that discards that stated unit manufactures
+a phantom scale-error rate. The error is in the scorer, not the model.
 
-Models frequently self-declare the scale they're reporting in ("in thousands," "in millions")
-while LEDGER's gold values are absolute. A naive scorer that discards that declared unit
-manufactures a phantom scale-error rate. A larger, **n=50** follow-up run (`--edgar-only`,
-claude-haiku-4-5, full-context retrieval) reproduced the same failure mode at scale: **37 of
-50** answers declared a scale that a raw comparison would have penalized, and a naive scorer
-would flag all 37 as `presentation_unit` errors -- a **74%** phantom rate -- where unit-aware
-normalization scores them correct.
+In an **n=50** run (`--edgar-only`, claude-haiku-4-5, full-context retrieval), **37 of 50**
+answers stated a scale that a raw comparison would have penalized. A naive scorer flags all 37
+as `presentation_unit` errors, a **74%** phantom rate, where unit-aware normalization scores
+them correct. A single accuracy percentage would have sent the fix to the wrong layer.
 
 | Metric | Value |
 |---|---|
@@ -56,7 +52,7 @@ normalization scores them correct.
 | n=50 run: sign_error | 1 (2%) |
 | Phantom scale-error rate (naive scorer) | 74% |
 | Benchmark discrepancies found | 6 |
-| Generated computed-metric questions | 3,700+ |
+| Computed-metric questions generated (not yet evaluated) | 3,697 |
 
 ## Manual audit
 
@@ -79,8 +75,8 @@ boundary case: effective faithfulness **41/50 (82%)**.
 
 ## Tests
 
-**80+** tests in `pytest`. The offline suite stubs the RAG client and data loaders; a separate
-integration suite hits the real HuggingFace Hub.
+**96** tests in `pytest`: **85** offline, which stub the RAG client and data loaders, and
+**11** integration tests that hit the real HuggingFace Hub.
 
 ## Limitations
 
@@ -89,5 +85,5 @@ integration suite hits the real HuggingFace Hub.
 2. The 8-class classifier itself is unvalidated -- a human-labeling study is planned but not
    done.
 3. Gold labels are not ground truth, as the manual audit demonstrated.
-4. No genuine presentation_unit error appeared in either run, so the harness is shown to
+4. No genuine presentation_unit error appeared in the n=50 run, so the harness is shown to
    *remove* phantom scale errors, not yet shown to *catch* a real one.
