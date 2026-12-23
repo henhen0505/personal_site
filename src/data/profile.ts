@@ -5,7 +5,7 @@
 
 export const site = {
   name: 'Henry Yu',
-  tagline: 'I build and test backend systems for financial data and LLM pipelines.',
+  tagline: 'I build backends and Linux systems tools, and I test them until I trust the numbers.',
   location: 'New York, NY',
   email: 'henryyu0505@gmail.com',
   linkedin: 'https://www.linkedin.com/in/henryyu0505/',
