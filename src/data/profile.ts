@@ -91,7 +91,7 @@ export const experience: Role[] = [
   },
   {
     company: 'Stony Brook University',
-    title: 'Research Assistant, Constraint Systems (Prof. Y. Annie Liu)',
+    title: 'Research Assistant, Constraint Systems',
     period: 'Fall 2025 – Spring 2026',
     location: 'Stony Brook, NY',
     bullets: [
